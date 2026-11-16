@@ -1,3 +1,0 @@
-[submodule "antsdr-fw-patch"]
-	path = antsdr-fw-patch
-	url = git@github.com:MicroPhase/antsdr-fw-patch.git
