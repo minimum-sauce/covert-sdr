@@ -23,3 +23,5 @@ PAYLOAD_BITS  = 1024         # Bits to send
 HEADER_BITS = 8
 MAX_PAYLOAD_BYTES = 128
 
+MESSAGES = ["Hello", "Bye", "How are you?", "Fortnite Davis"]
+
