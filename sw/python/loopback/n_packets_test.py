@@ -12,7 +12,7 @@ from bob.sdrRx import sdrRx
 from common.config import FC, FS, SDR1_IP
 
 N_PACKETS = 50
-SPACING = 1    
+SPACING = 1  
 PRINT_EVERY = 10
 
 
@@ -109,7 +109,13 @@ def main():
     else:
         print("BER: n/a (no packets received)")
         
-
+    if extra:
+        print(f"Note: {extra} duplicate decodes inside send windows (best one scored)")
+    if misattributed:
+        print(f"Warning: {misattributed} decodes look like a neighbouring packet; "
+              f"raise SPACING if this is large")
+        
+        
 if __name__ == "__main__":
     try:
         main()

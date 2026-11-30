@@ -18,7 +18,7 @@ def to_samples(packet_bits: np.ndarray, fs: int, gap_symbols: int = GAP_SYMBOLS)
     else:
         shaped = pulse_shape(symbols, taps, sps)
 
-    gap = np.zeros(gap_symbols * SPS, dtype=complex)  
+    gap = np.zeros(gap_symbols * sps, dtype=complex)  
     samples = np.concatenate([gap, shaped, gap])
 
     return samples / np.max(np.abs(samples)) * DAC_SCALE

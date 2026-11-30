@@ -28,7 +28,7 @@ def find_preamble(rx, filtered, sps):
             best_metric = metric[peak]
             best_start = phase + peak * sps
 
-   # print(f"preamble metric={best_metric:.2f}")
+    #print(f"preamble metric={best_metric:.2f}")
     return best_start if best_metric >= 0.7 else None
 
 
@@ -65,7 +65,7 @@ def process(rx, window):
 
     if USE_DSSS:
         off, score = find_code(filtered, rx.spc, return_info=True)
-     #   print(f"code score={score:.1f}  offset={off}")
+        #print(f"code score={score:.1f}  offset={off}")
 
         if score < DETECT_THRESH:
             return None

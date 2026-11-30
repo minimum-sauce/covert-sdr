@@ -28,26 +28,30 @@ def despread_symbols(received_chips):
     return symbols
 
 
-def find_code(filtered, spc, return_info=False):
-    best_score = -1.0 
+def find_code(filtered, spc, win_periods=8, return_info=False):
+    best_score = 0.0
     best_off = 0
-  
-    for p in range(spc):                      
+
+    for p in range(spc):
         chips = filtered[p::spc]
         corr = np.correlate(chips, SPREAD_CODE, mode="valid")
+
         n_periods = len(corr) // CODE_LEN
-        
         if n_periods == 0:
             continue
-        
-        metric = np.abs(corr[: n_periods * CODE_LEN]).reshape(n_periods, CODE_LEN).sum(axis=0)
-        k = int(np.argmax(metric))
-        score = metric[k] / np.mean(metric)
-        
-        if score > best_score:
-            best_score, best_off = score, p + k * spc   
 
-    if return_info:
-        return best_off, best_score     
-     
-    return best_off
+        mag = np.abs(corr[:n_periods * CODE_LEN]).reshape(n_periods, CODE_LEN)
+
+        w = min(win_periods, n_periods)
+        integrated = np.array([mag[i:i + w].sum(axis=0) for i in range(n_periods - w + 1)])
+        t_idx, k = np.unravel_index(np.argmax(integrated), integrated.shape)
+        peak = integrated[t_idx, k]
+
+        noise_floor = np.median(integrated[t_idx])
+        score = peak / (noise_floor + 1e-12)
+
+        if score > best_score:
+            best_score = score
+            best_off = p + k * spc
+
+    return (best_off, best_score) if return_info else best_off
