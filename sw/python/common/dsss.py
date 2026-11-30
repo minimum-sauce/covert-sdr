@@ -2,7 +2,7 @@ import numpy as np
 
 from common.config import (
     STAGES, INITIAL_STATE_1, FEEDBACK_TAPS_1,
-    INITIAL_STATE_2, FEEDBACK_TAPS_2
+    INITIAL_STATE_2, FEEDBACK_TAPS_2, CODE_LEN
 )
 from common.gold import gen_gold_codes, gen_mls
 from common.modulation import modulate
@@ -12,7 +12,6 @@ SEQ2 = gen_mls(STAGES, FEEDBACK_TAPS_2, INITIAL_STATE_2)
 
 GOLD_CODE = gen_gold_codes(STAGES, SEQ1, SEQ2)[2]
 SPREAD_CODE = modulate(GOLD_CODE, "BPSK")
-CODE_LEN = len(SPREAD_CODE)
 
 def spread_symbols(symbols):
     repeated_symbols = np.repeat(symbols, len(SPREAD_CODE))

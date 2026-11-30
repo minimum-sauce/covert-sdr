@@ -1,7 +1,9 @@
 import numpy as np
+from scipy.signal import fftconvolve
 
 def rrc_taps(beta=0.35, span=10, sps=50):
-    t = np.arange(-span * sps // 2, span * sps // 2 + 1) / sps
+    half = span * sps // 2                      
+    t = np.arange(-half, half + 1) / sps
     h = np.zeros_like(t)
 
     zero = np.isclose(t, 0)
@@ -33,8 +35,8 @@ def pulse_shape(symbols, taps, sps):
     upsampled = np.zeros(len(symbols) * sps, dtype=complex)
     upsampled[::sps] = symbols
 
-    return np.convolve(upsampled, taps, mode="full")
+    return fftconvolve(upsampled, taps, mode="full")
 
 
 def matched_filter(signal, taps):
-    return np.convolve(signal, taps, mode="full")
+    return fftconvolve(signal, taps, mode="full")

@@ -19,9 +19,6 @@ def gen_mls(n, taps, initial_state):
 def gen_gold_codes(n, seq1, seq2):
     gold_codes = []
 
-    gold_codes.append(seq1)
-    gold_codes.append(seq2)
-
     for shift in range(2**n - 1):
         shifted_seq2 = np.roll(seq2, shift)
         gold_code = np.bitwise_xor(seq1, shifted_seq2)
