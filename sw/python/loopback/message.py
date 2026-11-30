@@ -8,7 +8,7 @@ from bob.helper import bits_to_text
 from bob.sdrRx import sdrRx
 
 def main():
-    dev = adi.ad9361(uri=f"ip:{SDR1_IP}")
+    dev = adi.Pluto(uri=f"ip:{SDR1_IP}")
     dev.tx_enabled_channels = [0]
     dev.rx_enabled_channels = [0]
     dev.loopback = 0

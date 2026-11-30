@@ -6,7 +6,7 @@ N = 100000  # Default samples per power measurement
 
 def setup_willie(sdr=None, uri=None, buffer_size=N, rx_gain=-10):
     if sdr is None:
-        sdr = adi.ad9361(uri=uri or f"ip:{SDR1_IP}")
+        sdr = adi.Pluto(uri=uri or f"ip:{SDR1_IP}")  # TODO: Pluto, kortet har bara en kanal
 
     sdr.sample_rate = FS
     sdr.rx_lo = FC
