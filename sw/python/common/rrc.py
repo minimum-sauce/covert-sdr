@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.signal import fftconvolve
 
-def rrc_taps(beta=0.35, span=10, sps=50):
+def rrc_taps(beta, span, sps):
     half = span * sps // 2                      
     t = np.arange(-half, half + 1) / sps
     h = np.zeros_like(t)
@@ -31,7 +31,7 @@ def rrc_taps(beta=0.35, span=10, sps=50):
     return h / np.sqrt(np.sum(h**2))
 
 
-def pulse_shape(symbols, taps, sps):
+def pulse_shape(symbols, taps, sps): 
     upsampled = np.zeros(len(symbols) * sps, dtype=complex)
     upsampled[::sps] = symbols
 

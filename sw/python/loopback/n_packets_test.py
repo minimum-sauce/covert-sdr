@@ -6,7 +6,7 @@ import numpy as np
 
 from alice.framing import text_to_bits
 from alice.scenarios.send_message import MESSAGE, build_message_samples
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import TX_GAIN
 from bob.sdrRx import sdrRx
 from common.config import FC, FS, SDR1_IP

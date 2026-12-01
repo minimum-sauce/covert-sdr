@@ -2,7 +2,7 @@ import time
 import numpy as np
 from common.config import SDR1_IP, FC, FS
 from alice.settings import TX_GAIN
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 
 def transmit(samples: np.ndarray, cyclic: bool = True):
     with SdrTx(SDR1_IP, FC, FS, TX_GAIN) as tx:

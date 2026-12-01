@@ -2,7 +2,7 @@ import numpy as np
 from common.config import SYMBOL_RATE, MODULATION, ROLLOFF, RRC_SPAN, USE_DSSS, SPS, SPC
 from common.modulation import modulate
 from common.rrc import rrc_taps, pulse_shape
-from common.dsss import spread_symbols, SPREAD_CODE      # or spread_symbols, if you renamed it
+from common.dsss import spread_symbols
 from alice.settings import DAC_SCALE, GAP_SYMBOLS
 
 def to_samples(packet_bits: np.ndarray, fs: int, gap_symbols: int = GAP_SYMBOLS) -> np.ndarray:

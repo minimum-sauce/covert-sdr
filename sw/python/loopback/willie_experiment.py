@@ -3,7 +3,7 @@ import time
 import adi
 
 from alice.scenarios.send_message import MESSAGE, build_message_samples
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import FS, TX_GAIN
 from common.config import FC, SDR1_IP
 from willie.willie_rx import calibrate, measure_power, setup_willie

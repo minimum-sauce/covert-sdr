@@ -10,12 +10,11 @@ FS = int(4.064e6)
 SYMBOL_RATE   = 8000      # symbols/s
 SPS = FS // SYMBOL_RATE
 
-
-
 MODULATION    = "BPSK"       # "BPSK" or "QPSK"
 ROLLOFF       = 0.35         # RRC roll-off
 RRC_SPAN      = 10
 
+PREAMBLE_THRESH = 0.7    
 PREAMBLE_LEN  = 64           # symbols
 PREAMBLE_SEED = 1234         # Seed 
 PAYLOAD_BITS  = 1024         # Bits to send
@@ -40,7 +39,7 @@ CODE_LEN = 2**STAGES - 1
 CHIP_RATE = SYMBOL_RATE * CODE_LEN         
 SPC = FS // CHIP_RATE 
 
-DETECT_THRESH = 2.5
+DETECT_THRESH = 2.0
 MAX_PACKET_S = (PREAMBLE_LEN + HEADER_BITS + 8 * MAX_PAYLOAD_BYTES) / SYMBOL_RATE
 OVERLAP_S = 1.2 * MAX_PACKET_S
 
