@@ -31,7 +31,7 @@ class sdrRx:
         self.sdr.rx_buffer_size = self.buffer_size
         self.sdr.rx_cyclic_buffer = False
         self.sdr.gain_control_mode_chan0 = "manual"
-        self.sdr.rx_hardwaregain_chan0 = 30
+        self.sdr.rx_hardwaregain_chan0 = 40
         return self
     
     

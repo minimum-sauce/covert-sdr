@@ -72,3 +72,6 @@ Testing/
 #Python
 __pycache__/
 *.pyc
+
+#Png
+*.png

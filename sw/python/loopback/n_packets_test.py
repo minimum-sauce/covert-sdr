@@ -28,8 +28,7 @@ def main():
         packets.append(np.asarray(build_message_samples(message)))
         expected.append(np.asarray(text_to_bits(message), dtype=np.uint8).ravel())
 
-    pkt_dur = len(packets[0]) / FS
-    print(f"{N_PACKETS} packets, {pkt_dur * 1e3:.1f} ms each, spacing {SPACING:.2f} s")
+    print(f"{N_PACKETS} packets, spacing {SPACING:.2f} s")
 
     rx = sdrRx().setup()
     decodes = []                 # (monotonic time, bits)
