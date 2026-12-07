@@ -72,6 +72,9 @@ Testing/
 #Python
 __pycache__/
 *.pyc
+
+#Png
+*.png
 *.svg
 willie_captures
 

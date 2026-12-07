@@ -13,7 +13,7 @@ def build_packet(payload_bits: np.ndarray) -> np.ndarray:
     payload_bits = np.asarray(payload_bits, dtype=int)
     n_bytes = len(payload_bits) // 8
     if n_bytes > MAX_PAYLOAD_BYTES:
-        raise ValueError(f"Payload is {len(payload_bits)} bits, max is {MAX_PAYLOAD_BYTES} bytes")
+        raise ValueError(f"Payload is {len(payload_bits) / 8} bytes, max is {MAX_PAYLOAD_BYTES} bytes")
     if len(payload_bits) % 8 != 0:
         raise ValueError(f"Not full bytes, payload length is: {payload_bits} bits")
     header = int_to_bits(n_bytes, HEADER_BITS)

@@ -5,6 +5,7 @@ from bob.helper import bits_to_text
 
 
 def main():
+    print("Started listening")
     with sdrRx() as bob:
         while True:
             bits = bob.listen()

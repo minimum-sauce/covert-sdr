@@ -3,7 +3,7 @@ import pytest
 
 from alice.framing import build_packet, text_to_bits
 from alice.scenarios.send_message import MESSAGE, build_message_samples
-from alice.tx_chain import to_samples
+from alice.txChain import to_samples
 from common.config import FS, HEADER_BITS, PREAMBLE_LEN, SYMBOL_RATE
 from common.dsp import preamble_bits
 from common.modulation import modulate
