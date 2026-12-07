@@ -5,7 +5,7 @@ and compares it to a threshold calibrated with Alice silent. Each capture is sav
 metadata. Extra compared to the plain sweep: a keyed receiver (Bob) tries to decode every
 capture, so each file also says whether the message was decodable at that TX gain.
 """
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import TX_GAIN, DAC_SCALE, GAP_SYMBOLS
 from willie.willie_rx import setup_willie, calibrate
 from common.config import FS, SDR1_IP, FC, SYMBOL_RATE, MESSAGES

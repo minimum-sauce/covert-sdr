@@ -1,7 +1,7 @@
 import adi
 from common.config import SDR1_IP, FC, MESSAGES, SYMBOL_RATE
 from alice.settings import FS, TX_GAIN, DAC_SCALE, GAP_SYMBOLS
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from bob.sdrRx import sdrRx
 from common.codebook_link import codebook_to_samples, decode_buffer
 

@@ -1,7 +1,7 @@
 import time
 
 from alice.scenarios.send_message import build_message_samples
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import FS, TX_GAIN
 from common.config import FC, MAX_PAYLOAD_BYTES, SDR1_IP
 
