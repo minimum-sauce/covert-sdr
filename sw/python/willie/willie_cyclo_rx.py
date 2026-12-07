@@ -18,6 +18,8 @@ def calibrate(sdr, n=200, pfa=0.01, order=2):
     return np.quantile(stats, 1 - pfa)                          # noise exceeds this only pfa of the time (1 %)
 
 
+DC_GUARD = 1000            # TODO: maska alltid ±1 kHz runt 0 Hz (SDR:ens DC/LO-läckage)
+FS = 1_000_000            # TODO: samma som config.FS
 KINDS = ["abs2", "x2"]     # TODO: |x|^2 ger symboltakt, x^2 ger 2*f0 (BPSK)
 
 
@@ -40,6 +42,9 @@ def learn_mask(sdr, n=20, level=20):
 		hits = sum(feature(sdr.rx(), kind) > level for _ in range(n))
 		bad = hits > n / 4                   # TODO: linjen syns i minst en fjärdedel av mätningarna
 		mask[kind] = bad | np.roll(bad, 1) | np.roll(bad, -1)   # TODO: ta med grannbins
+		k = int(np.ceil(DC_GUARD / FS * len(bad)))           # TODO: antal bins i DC-skyddet
+		mask[kind][:k + 1] = True                            # TODO: läckaget runt 0 Hz är bredare än en bin
+		mask[kind][-k:] = True
 	return mask
 
 
