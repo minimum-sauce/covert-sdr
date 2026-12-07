@@ -6,8 +6,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[3]            # covert-sdr/ (adjust if needed)
-IN_DIR = ROOT / "willie_captures" / "parameter_sweep"
-OUT_DIR = ROOT / "graphs" / "parameter_sweep"
+IN_DIR = ROOT / "willie_captures" / "parameter_sweep_codebook_splitter"
+OUT_DIR = ROOT / "graphs" / "parameter_sweep_codebook" 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CH = 4096
 
