@@ -43,3 +43,5 @@ DETECT_THRESH = 2.0
 OVERLAP_S = 1.2 * MAX_PACKET_S
 
 
+MESSAGES = ["Hello", "Bye", "How are you?", "Fortnite Davis"]
+

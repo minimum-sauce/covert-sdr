@@ -75,3 +75,11 @@ __pycache__/
 
 #Png
 *.png
+*.svg
+willie_captures
+
+#Graphs and tables
+graphs
+covert_results
+covert_gain_sweep
+.DS_Store
