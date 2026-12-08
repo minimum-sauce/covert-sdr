@@ -1,5 +1,6 @@
 import numpy as np
 import adi
+import time
 
 from common.config import *
 from common.rrc import rrc_taps
@@ -31,7 +32,7 @@ class sdrRx:
         self.sdr.rx_buffer_size = self.buffer_size
         self.sdr.rx_cyclic_buffer = False
         self.sdr.gain_control_mode_chan0 = "manual"
-        self.sdr.rx_hardwaregain_chan0 = 40
+        self.sdr.rx_hardwaregain_chan0 = 30
         return self
     
     
@@ -49,12 +50,18 @@ class sdrRx:
         self.close()
 
 
-    def listen(self):
+    def listen(self, timeout=None):
+        deadline = None if timeout is None else time.monotonic() + timeout
+        
         while True:
             new = read_samples(self.sdr)
             window = np.concatenate([self._tail, new])
             self._tail = new[-self.overlap:]
             bits = process(self, window)
-            
+
             if bits is not None:
                 return bits
+            
+            if deadline is not None and time.monotonic() >= deadline:
+                return None
+            

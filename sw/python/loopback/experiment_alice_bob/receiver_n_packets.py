@@ -1,15 +1,14 @@
 import time
 import numpy as np
-from alice.scenarios.send_n_packets import N_PACKETS, SPACING, MESSAGE
+from alice.scenarios.send_n_packets import N_PACKETS, MESSAGE
 from alice.framing import text_to_bits
 from bob.sdrRx import sdrRx
 
-MARGIN = 5.0  # seconds of slack for startup / TX time
+START_TIMEOUT = 60.0  
+IDLE_TIMEOUT = 10.0   
 
 
 def count_bit_errors(rx_bits, tx_bits):
-    """Bit errors between a received and expected bit sequence.
-    Missing bits (rx shorter than tx) count as errors; extra bits are ignored."""
     rx = np.asarray(rx_bits, dtype=np.uint8)
     tx = np.asarray(tx_bits, dtype=np.uint8)
     n = min(len(rx), len(tx))
@@ -23,27 +22,41 @@ def rx_test():
     received = 0
     exact = 0
     bit_errors = 0
-    deadline = time.monotonic() + N_PACKETS * SPACING + MARGIN
-    print("Started listening")
 
+    last = time.monotonic()
+    started = False
+
+    
+    print("Started listening")
     with sdrRx() as bob:
-        while time.monotonic() < deadline and received < N_PACKETS:
-            bits = bob.listen()
+        while received < N_PACKETS:
+            limit = IDLE_TIMEOUT if started else START_TIMEOUT
+            if time.monotonic() - last > limit:
+                break
+            
+            bits = bob.listen(timeout=10.0)
             if bits is None:
                 continue
+            
+            started = True
+            last = time.monotonic()
             received += 1
+            print(f"Received {received}")
+            
             errs = count_bit_errors(bits, tx_bits)
             bit_errors += errs
             exact += (errs == 0)
 
     total_bits = received * len(tx_bits)
+    print(f"Received {received}/{N_PACKETS}")
     print(f"PER: {1 - received / N_PACKETS:.3f}")
-    
+
     if received:
-        print(f"BER: {bit_errors / total_bits:.2e}")
+        print(f"BER: {bit_errors / total_bits:.2f}")
         print(f"Error-free packets: {exact}/{received}")
     else:
         print("BER: n/a (no packets received)")
+
 
 def main():
     rx_test()

@@ -1,4 +1,6 @@
-from common.config import FS
+from common.config import FS, FC, SDR1_IP
+from alice.sdrTx import SdrTx
+from alice.settings import TX_GAIN
 from alice.framing import text_to_bits, build_packet
 from alice.txChain import to_samples
 from alice.runner import transmit
@@ -15,10 +17,12 @@ def build_message_samples(message=MESSAGE):
 def main():
     print("Started transmitting")
         
-    for n in range(N_PACKETS):
-        print(f"Transmitting packet {n}!")
-        transmit(build_message_samples(), cyclic=False)
-        time.sleep(SPACING)
+    samples = build_message_samples()
+    with SdrTx(SDR1_IP, FC, FS, TX_GAIN) as tx:
+        for n in range(N_PACKETS):
+            print(f"Transmitting packet {n}!")
+            tx.send(samples, cyclic=False)
+            time.sleep(SPACING)
     
     print("Finished transmitting!")
 
