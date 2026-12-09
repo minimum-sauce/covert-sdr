@@ -7,7 +7,7 @@ SDR2_IP = "ip:192.168.2.1"
 ## TX and RX common parameter
 FC = int(868e6)# 868Mhz
 FS = int(4.064e6)  
-SYMBOL_RATE   = 8000      # symbols/s
+SYMBOL_RATE  = 8000      # symbols/s
 SPS = FS // SYMBOL_RATE
 RF_BANDWIDTH = 2_000_000
 
@@ -23,18 +23,17 @@ PREAMBLE_SEED = 1234         # Seed
 HEADER_BITS = 8
 MAX_PAYLOAD_BYTES = 32
 MAX_PACKET_S = (PREAMBLE_LEN + HEADER_BITS + 8 * MAX_PAYLOAD_BYTES) / SYMBOL_RATE
+
 # Gold code generation
 STAGES = 7
-
 FEEDBACK_TAPS_1 = [7, 6] 
 INITIAL_STATE_1 = [1, 1, 1, 1, 1, 1, 1]
-
 FEEDBACK_TAPS_2 = [7, 3]
 INITIAL_STATE_2 = [1, 0, 1, 0, 1, 0, 1]
 
 
 # DSSS parameters
-USE_DSSS = True
+USE_DSSS = False
 CODE_LEN = 2**STAGES - 1              
 CHIP_RATE = SYMBOL_RATE * CODE_LEN         
 SPC = FS // CHIP_RATE 

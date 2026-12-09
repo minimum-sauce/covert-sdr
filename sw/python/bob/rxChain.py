@@ -29,7 +29,7 @@ def find_preamble(rx, filtered, sps):
             best_metric = metric[peak]
             best_start = phase + peak * sps
 
-    print(f"preamble metric={best_metric:.2f}")
+    #print(f"preamble metric={best_metric:.2f}")
     return best_start if best_metric >= PREAMBLE_THRESH else None
 
 
@@ -66,7 +66,7 @@ def decode_frame(rx, filtered, start, sps):
 
     if start + (payload_start + payload_length_bits - 1) * sps >= len(filtered):
         return None
-
+    
     payload = _derotate(symbols_samples(filtered, start, payload_start, payload_length_bits, sps), payload_start, phi, w)
     return demodulate(payload, MODULATION)
 
@@ -76,7 +76,7 @@ def process(rx, window):
 
     if USE_DSSS:
         off, score = find_code(filtered, rx.spc, return_info=True)
-        print(f"code score={score:.1f}  offset={off}")
+       # print(f"code score={score:.1f}  offset={off}")
 
         if score < DETECT_THRESH:
             return None
