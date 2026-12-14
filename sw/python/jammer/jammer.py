@@ -15,7 +15,7 @@ counter = 0
 
 
 def configure(dev):
-    dev.tx_enabled_channels = [0]
+    dev.tx_enabled_channels = [1]
     dev.sample_rate = int(FS)
     dev.tx_rf_bandwidth = int(FS)
     dev.tx_lo = int(FC)
