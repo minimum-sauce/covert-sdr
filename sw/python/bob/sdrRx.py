@@ -24,11 +24,7 @@ class sdrRx:
 
 
     def setup(self):
-<<<<<<< HEAD
-        self.sdr = adi.Pluto(uri=self.uri)  # TODO: Pluto, kortet har bara en kanal
-=======
         self.sdr = adi.Pluto(uri=self.uri)
->>>>>>> main
         self.sdr.sample_rate = FS
         self.sdr.rx_lo = FC
         self.sdr.rx_rf_bandwidth = RF_BANDWIDTH

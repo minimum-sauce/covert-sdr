@@ -8,11 +8,7 @@ from bob.helper import bits_to_text
 from bob.sdrRx import sdrRx
 
 def main():
-<<<<<<< HEAD:sw/python/loopback/message.py
-    dev = adi.Pluto(uri=f"ip:{SDR1_IP}")
-=======
     dev = adi.ad9361(uri=SDR1_IP)
->>>>>>> main:sw/python/loopback/experiment_alice_bob/message.py
     dev.tx_enabled_channels = [0]
     dev.rx_enabled_channels = [0]
     dev.loopback = 0
