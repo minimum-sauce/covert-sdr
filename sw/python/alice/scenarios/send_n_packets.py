@@ -20,7 +20,7 @@ def main():
     samples = build_message_samples()
     with SdrTx(SDR1_IP, FC, FS, TX_GAIN) as tx:
         for n in range(N_PACKETS):
-            print(f"Transmitting packet {n}!")
+            print(f"Transmitting packet {n + 1}!")
             tx.send(samples, cyclic=False)
             time.sleep(SPACING)
     

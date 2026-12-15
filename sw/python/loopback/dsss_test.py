@@ -25,7 +25,6 @@ SETTLE_TIME = 0.7
 
 MODE = "DSSS" if USE_DSSS else "No_DSSS"
 
-
 def calculate_psd(samples):
     samples = np.asarray(samples, dtype=complex)
     samples = samples - np.mean(samples)

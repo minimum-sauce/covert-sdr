@@ -3,8 +3,9 @@ import numpy as np
 from alice.scenarios.send_n_packets import N_PACKETS, MESSAGE
 from alice.framing import text_to_bits
 from bob.sdrRx import sdrRx
+from bob.helper import bits_to_text
 
-START_TIMEOUT = 60.0  
+START_TIMEOUT = 80.0  
 IDLE_TIMEOUT = 10.0   
 
 
@@ -42,17 +43,16 @@ def rx_test():
             last = time.monotonic()
             received += 1
             print(f"Received {received}")
-            
             errs = count_bit_errors(bits, tx_bits)
             bit_errors += errs
             exact += (errs == 0)
 
     total_bits = received * len(tx_bits)
     print(f"Received {received}/{N_PACKETS}")
-    print(f"PER: {1 - received / N_PACKETS:.3f}")
+    print(f"PER: {1 - received / N_PACKETS:.4f}")
 
     if received:
-        print(f"BER: {bit_errors / total_bits:.2f}")
+        print(f"BER: {bit_errors / total_bits:.4f}")
         print(f"Error-free packets: {exact}/{received}")
     else:
         print("BER: n/a (no packets received)")

@@ -7,7 +7,7 @@ SDR2_IP = "ip:192.168.2.1"
 ## TX and RX common parameter
 FC = int(868e6)# 868Mhz
 FS = int(4.064e6)  
-SYMBOL_RATE  = 8000      # symbols/s
+SYMBOL_RATE = 8000      # symbols/s
 SPS = FS // SYMBOL_RATE
 RF_BANDWIDTH = 2_000_000
 
@@ -33,7 +33,7 @@ INITIAL_STATE_2 = [1, 0, 1, 0, 1, 0, 1]
 
 
 # DSSS parameters
-USE_DSSS = False
+USE_DSSS = True
 CODE_LEN = 2**STAGES - 1              
 CHIP_RATE = SYMBOL_RATE * CODE_LEN         
 SPC = FS // CHIP_RATE 
