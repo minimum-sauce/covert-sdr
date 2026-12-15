@@ -1,8 +1,8 @@
-from alice.tx_chain import to_samples
+from alice.txChain import to_samples
 from alice.framing import text_to_bits, build_packet
 from numpy import rec
 from willie.willie_rx import setup_willie, calibrate, measure_power
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import TX_GAIN
 from common.config import FS, SDR1_IP, FC
 import adi
