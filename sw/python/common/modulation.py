@@ -8,8 +8,8 @@ def modulate(bits: np.ndarray, scheme: str) -> np.ndarray:
         return (2 * bits - 1).astype(complex)
     raise ValueError(f"Unknown modulation: {scheme}")
 
-def demodulate(symbols, schema: str) -> np.ndarray:
-    if schema == "BPSK":
+def demodulate(symbols, scheme: str) -> np.ndarray:
+    if scheme == "BPSK":
         return (np.real(symbols) > 0).astype(int)
 
 

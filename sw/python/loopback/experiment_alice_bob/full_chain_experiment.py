@@ -1,7 +1,7 @@
-from alice.tx_chain import to_samples
+from alice.txChain import to_samples
 from alice.framing import text_to_bits, build_packet
 from willie.willie_rx import setup_willie, calibrate
-from alice.sdr_tx import SdrTx
+from alice.sdrTx import SdrTx
 from alice.settings import TX_GAIN
 from bob.rxChain import process
 from bob.helper import read_samples
