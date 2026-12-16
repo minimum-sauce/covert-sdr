@@ -33,7 +33,7 @@ INITIAL_STATE_2 = [1, 0, 1, 0, 1, 0, 1]
 
 
 # DSSS parameters
-USE_DSSS = True
+USE_DSSS = False
 CODE_LEN = 2**STAGES - 1              
 CHIP_RATE = SYMBOL_RATE * CODE_LEN         
 SPC = FS // CHIP_RATE 

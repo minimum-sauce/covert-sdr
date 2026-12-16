@@ -5,6 +5,10 @@ import os, time, queue, threading
 import numpy as np
 import adi
 from matplotlib.figure import Figure
+# imports: delete FRAME_LEN from the codebook_link import, and add
+from alice.scenarios.send_n_packets import build_message_samples
+
+WIN_LEN = len(build_message_samples())     # one DSSS packet, in samples
 
 # ---------------- parameters ----------------
 JAMMER_GAIN = -10
@@ -15,11 +19,11 @@ SEED = PREAMBLE_SEED
 A0 = DAC_SCALE / PAPR_BACKOFF
 L_PERIOD = T_SLOTS * N
 PFA_TARGET = 0.05             # per-slot threshold (used for plotting which slots are high)
-N_CAL = 100                    # jammer-only buffers used for calibration
+N_CAL = 50                    # jammer-only buffers used for calibration
 K_SIGMA = 4.0                 # buffer flagged if mean power > cal_mean + K_SIGMA*std
 MIN_STD_DB = 0.05             # floor on std, the cyclic jammer makes the buffers very similar
 NFFT = 256
-OUT_DIR = "willie_detections/willie_detections_dss_no_jammer_minus30"
+OUT_DIR = "willie_detections/test_dsssminus50"
 
 save_q = queue.Queue(maxsize=20)
 stop = threading.Event()

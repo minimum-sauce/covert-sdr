@@ -1,6 +1,6 @@
 import adi
-from common.config import SDR1_IP, FC, MESSAGES, SYMBOL_RATE
-from alice.settings import FS, TX_GAIN, DAC_SCALE, GAP_SYMBOLS
+from common.config import SDR1_IP, FC, MESSAGES, SYMBOL_RATE, FS
+from alice.settings import TX_GAIN, DAC_SCALE, GAP_SYMBOLS
 from alice.sdrTx import SdrTx
 from bob.sdrRx import sdrRx
 from common.codebook_link import codebook_to_samples, decode_buffer
@@ -12,7 +12,7 @@ def main():
     if MESSAGE not in MESSAGES:
         raise ValueError(f"{MESSAGE!r} is not in common.config.MESSAGES")
 
-    dev = adi.ad9361(uri=f"ip:{SDR1_IP}")
+    dev = adi.ad9361(uri=f"{SDR1_IP}")
     dev.tx_enabled_channels = [0]
     dev.rx_enabled_channels = [0]
     dev.loopback = 0
@@ -20,7 +20,7 @@ def main():
     samples = codebook_to_samples(MESSAGE, FS, SYMBOL_RATE, DAC_SCALE, GAP_SYMBOLS)
 
     rx = sdrRx()
-    rx.init(uri=f"ip:{SDR1_IP}", buffer_size=2 * len(samples))
+    #rx.init(uri=f"ip:{SDR1_IP}", buffer_size=2 * len(samples))
     rx.setup()
 
     try:

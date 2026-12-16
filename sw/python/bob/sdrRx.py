@@ -11,7 +11,7 @@ from bob.helper import read_samples
 
 
 class sdrRx:
-    def __init__(self, uri=SDR1_IP, buffer_size=2**19):
+    def __init__(self, uri=SDR1_IP, buffer_size=65536):
         self.uri = uri
         self.buffer_size = buffer_size
         self.sps = SPS
@@ -32,7 +32,7 @@ class sdrRx:
         self.sdr.rx_buffer_size = self.buffer_size
         self.sdr.rx_cyclic_buffer = False
         self.sdr.gain_control_mode_chan0 = "manual"
-        self.sdr.rx_hardwaregain_chan0 = 50
+        self.sdr.rx_hardwaregain_chan0 = 30
         return self
     
     

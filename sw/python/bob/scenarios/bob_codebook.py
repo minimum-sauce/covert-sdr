@@ -8,10 +8,7 @@ RX_BUFFER_SIZE = 65536
 
 def main():
     rx = sdrRx()
-    rx.init(
-        uri="ip:ant.local",
-        buffer_size=RX_BUFFER_SIZE
-    )
+    
     rx.setup()
 
     overlap = np.empty(0, dtype=np.complex64)
