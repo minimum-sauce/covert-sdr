@@ -15,8 +15,7 @@ def main():
 
     samples = build_message_samples(MESSAGE)
 
-    rx = sdrRx().setup()
-   
+    rx = sdrRx(buffer_size=(2 * len(samples))).setup()
     try:
         with SdrTx(SDR1_IP, FC, FS, TX_GAIN, sdr=dev) as tx:
             tx.send(samples, cyclic=True)

@@ -32,9 +32,9 @@ SPACING = 1.0                 # seconds, MUST match SPACING in Alice's send_n_pa
 RX_LEN = int((SPACING + 0.3) * FS)       # one Willie window, always holds >= 1 full packet
 PFA_TARGET = 0.05             # reported for reference; the threshold below uses the margin
 THR_MARGIN_DB = 0.3           # threshold = highest Alice-off value + this margin
-N_CAL = 10                   # Alice-off windows used for calibration
+N_CAL = 50                   # Alice-off windows used for calibration
 NFFT = 256
-OUT_DIR = "willie_detections/dsss_run"
+OUT_DIR = "willie_detections/dsss_run_minus45"
 
 save_q = queue.Queue(maxsize=20)
 
