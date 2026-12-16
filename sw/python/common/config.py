@@ -6,7 +6,7 @@ SDR2_IP = "ip:192.168.2.1"
 
 ## TX and RX common parameter
 FC = int(868e6)# 868Mhz
-FS = int(4.064e6)  
+FS = int(1e6)  
 SYMBOL_RATE = 8000      # symbols/s
 SPS = FS // SYMBOL_RATE
 RF_BANDWIDTH = 2_000_000

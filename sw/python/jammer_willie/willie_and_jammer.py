@@ -8,8 +8,6 @@ from matplotlib.figure import Figure
 # imports: delete FRAME_LEN from the codebook_link import, and add
 from alice.scenarios.send_n_packets import build_message_samples
 
-WIN_LEN = len(build_message_samples())     # one DSSS packet, in samples
-
 # ---------------- parameters ----------------
 JAMMER_GAIN = -10
 WILLIE_GAIN = 30
@@ -19,11 +17,11 @@ SEED = PREAMBLE_SEED
 A0 = DAC_SCALE / PAPR_BACKOFF
 L_PERIOD = T_SLOTS * N
 PFA_TARGET = 0.05             # per-slot threshold (used for plotting which slots are high)
-N_CAL = 10                    # jammer-only buffers used for calibration
+N_CAL = 50                    # jammer-only buffers used for calibration
 K_SIGMA = 4.0                 # buffer flagged if mean power > cal_mean + K_SIGMA*std
 MIN_STD_DB = 0.05             # floor on std, the cyclic jammer makes the buffers very similar
 NFFT = 256
-OUT_DIR = "willie_detections/test_dsssminus50"
+OUT_DIR = "willie_detections/test_DSSS_minus30_jam"
 
 save_q = queue.Queue(maxsize=20)
 stop = threading.Event()
@@ -33,11 +31,11 @@ stop = threading.Event()
 def configure(dev):
     dev.sample_rate = int(FS)
 
-    #dev.tx_enabled_channels = [1]                 # jammer on TX2
-    #dev.tx_rf_bandwidth = int(FS)
-    #dev.tx_lo = int(FC)
-    #dev.gain_control_mode_chan0 = "manual"
-    #dev.tx_hardwaregain_chan0 = JAMMER_GAIN
+    dev.tx_enabled_channels = [1]                 # jammer on TX2
+    dev.tx_rf_bandwidth = int(FS)
+    dev.tx_lo = int(FC)
+    dev.gain_control_mode_chan0 = "manual"
+    dev.tx_hardwaregain_chan0 = JAMMER_GAIN
 
     dev.rx_enabled_channels = [0]                 # Willie on RX1
     dev.rx_rf_bandwidth = int(FS)
@@ -90,7 +88,7 @@ def psd_db(y):
 def calibrate(dev, rng):
     stats, energies, psds = [], [], []
     for _ in range(N_CAL):
-        #new_jammer(dev, rng)                  # same procedure as in the main loop
+        new_jammer(dev, rng)                  # same procedure as in the main loop
         y = willie_rx(dev)
         stats.append(buffer_stat_db(y))
         energies.append(slot_energy_db(y))
@@ -114,7 +112,7 @@ def plot_detection(item, cal, path):
     fig = Figure(figsize=(10, 4))
     a1, a2 = fig.subplots(1, 2)
 
-    a1.plot(f, cal["psd"], label="calibration (jammer only)")
+    a1.plot(f, cal["psd"], label="calibration")
     a1.plot(f, p, label="flagged capture")
     a1.set_xlabel("Frequency (MHz)")
     a1.set_ylabel("PSD (dB/Hz)")
@@ -170,7 +168,7 @@ def main():
 
         n_tot = n_det = n_drop = 0
         while True:
-            #new_jammer(dev, rng)
+            new_jammer(dev, rng)
             y = willie_rx(dev)
             stat = buffer_stat_db(y)
             peak = np.max(np.abs(y))
